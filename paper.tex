@@ -1,0 +1,463 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=midnight,citecolor=rust,urlcolor=midnight]{hyperref}
+\definecolor{midnight}{HTML}{1E3556}
+\definecolor{ink}{HTML}{191E29}
+\definecolor{rust}{HTML}{963C29}
+\hypersetup{pdftitle={Sharp Ellipsoid Bounds for Cuts and Bounded Metrics},pdfauthor={nayun (nerimoz)},pdfsubject={Combinatorial optimization and convex geometry}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{midnight}\textsc{Cuts and bounded metrics}}
+\fancyhead[R]{\small\color{midnight}nayun (nerimoz)}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\newcommand{\sect}[1]{\par\vskip 6pt\noindent{\large\bfseries\color{midnight}#1}\par\nobreak\vskip 2pt}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\B}{\mathbb B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\page}[1]{\clearpage\sect{#1}}
+\newtheoremstyle{sharp}{6pt}{4pt}{\itshape}{}{\color{midnight}\bfseries}{.}{.45em}{}
+\theoremstyle{sharp}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\raggedbottom
+\begin{document}
+\color{ink}\thispagestyle{empty}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\noindent{\small\sffamily\color{midnight} DISCRETE GEOMETRY \enspace / \enspace OPTIMIZATION \hfill PREPRINT \quad 15 DECEMBER 2026}
+\par\vspace{2pt}\hrule\vspace{12pt}
+{\noindent\color{midnight}\raggedright\fontsize{24}{27}\selectfont\bfseries Sharp Ellipsoid Bounds for Cuts\\and Bounded Metrics\par}
+\vspace{6pt}
+\noindent{\large nayun (nerimoz)}\hfill {\small\color{rust}\sffamily VERSION 0.1.0}\par\vspace{10pt}
+
+\noindent\textbf{Abstract.}
+We determine the largest distance from the center of the John ellipsoid of
+the bounded metric polytope, measured in the norm of that ellipsoid.
+For every $n\ge3$, the maximizers are precisely the balanced cuts.
+The proof combines the triangle inequalities with an integer rounding
+bound on the row sums. For the cut polytope, we prove the sharp signed
+Max-Cut inequality of Deza, Laurent and Poljak by a strict contraction.
+It identifies all closest facets and gives an algorithm attaining the
+bound. We determine the sharp approximation ratios for both extremal
+ellipsoids, distinguishing nonnegative objectives from signed ones.
+
+\sect{1. Two polytopes on the same edges}
+Write $E=\binom{[n]}2$, $m=|E|$, $f=\lfloor n^2/4\rfloor$ and let $\B$ be the
+Euclidean unit ball in $\R^E$. Throughout, $n\ge3$. We study
+\[
+ P=\operatorname{conv}\big\{((1-s_i s_j)/2)_{ij\in E}:s\in\{-1,1\}^n\big\},
+ \qquad
+ M=\{x\in[0,1]^E:x_{ij}\le x_{ik}+x_{kj}\}.
+\]
+The constraints run over distinct indices, with $x_{ji}=x_{ij}$ and $x_{ii}=0$.
+In particular $P\subset M$. We use the convention of Gartsman and
+Linial~\cite{GL} for $M$. A perimeter bound $x_{ij}+x_{jk}+x_{ki}\le2$
+would change the question. A cut is \emph{balanced} when the sizes of
+its two parts differ by at most one. It has $f$ crossing edges.
+
+\sub{Main results.}
+For a body $K$, write $J(K)$ for its maximum-volume inscribed
+ellipsoid and $L(K)$ for its minimum-volume enclosing ellipsoid.
+All dilations are about the ellipsoid's own center. Gartsman and
+Linial~\cite[Theorem 1.3]{GL} obtained asymptotic lower and upper
+bounds of approximately $0.99n$ and $1.22n$ for the inner dilation of
+$M$. They used a balanced cut for the lower bound. The issue is
+whether any fractional metric or any other partition can do worse.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For $M$, let $t$ be the unique root specified in~\eqref{eq:root}.
+The least $r$ with $M\subseteq rJ(M)$ satisfies
+\[
+ \boxed{\quad r^2=mt+\frac{(2-t)(1+t)}{t}\,f .\quad}
+\]
+This determines the inflation factor asked for in~\cite[\S4]{GL},
+including the odd-$n$ case. The leading constant equals their lower bound.
+\item For $P$, both ellipsoids are balls about $b=\one/2$, of radii
+$1/(2\sqrt3)$ and $\sqrt m/2$, respectively. We prove Conjectures 3.9
+and 3.3 of~\cite{DLP}, including the equality cases, and address the
+ellipsoid and Max-Cut questions in~\cite[\S4]{GL}.
+\end{itemize}
+\noindent
+The two proofs have different extremizers. The metric problem selects
+a balanced cut, whereas the sharp signed inequality is witnessed by
+three edges. Both enter the comparison of support values in Section 6.
+
+\page{2. A one-parameter certificate for the metric ellipsoid}
+Let $e_{ij}$ be the coordinate unit vectors and $B$ the unsigned vertex-edge incidence matrix of the complete
+graph. Let $\mathcal T$ contain the three vectors $e_{ij}-e_{ik}-e_{jk}$
+per triple, one per positive edge. The constraints $x_e\le1$ and
+$g^Tx\le0$ for $g\in\mathcal T$ suffice, since adding two triangle
+inequalities implies nonnegativity. Put $h=n-2$. Direct counting gives
+\[
+ \sum_{g\in\mathcal T}g=-h\one,\qquad
+ H=\sum_{g\in\mathcal T}gg^T=(3n-4)I-B^TB .
+\]
+Indeed the diagonal is $3h$, adjacent edges contribute $-1$ and disjoint
+edges contribute zero. Since $BB^T=hI+\one\one^T$, the eigenvalues
+of $H/h$, listed with multiplicity, are
+\[
+ \lambda=1\ (1),\qquad (2n-2)/h\ (n-1),\qquad (3n-4)/h\ (m-n).
+\]
+Their mean is $3$ and $H\one=h\one$. The last multiplicity is zero when $n=3$. Define $t$ by
+\begin{equation}\label{eq:root}
+ F(t):=\frac{1}{m}\sum_{\lambda}\frac{t(1+t)}{t+\lambda}=1,
+ \qquad 1<t<\sqrt3 .
+\end{equation}
+Each term increases strictly on $t>0$. At $1$ the mean is below one.
+At $\sqrt3$ it exceeds one by strict convexity in $\lambda$ and the
+mean eigenvalue. In particular this prescription is unambiguous.
+
+\begin{thm}\label{th:metric}
+Set $\delta=t/(1+t)$, $p=ht$, $c=\delta\one$ and
+$Q=(H+pI)/(h\delta)$. Then $J(M)=c+Q^{-1/2}\B$.
+\end{thm}
+\begin{proof}
+Write $A=Q^{-1/2}$. The diagonal entries of $A^2$ agree by symmetry.
+Their mean is $\delta\,m^{-1}\sum_\lambda(t+\lambda)^{-1}
+=(1-\delta)^2$ by~\eqref{eq:root}. Thus $\norm{Ag}=1-\delta$
+for each upper normal $g=e_{ij}$. The triangle normals form one orbit, and
+\[
+ \sum_{g\in\mathcal T}\norm{Ag}^2
+ =\tr(HA^2)=mh\delta-pm(1-\delta)^2=mh\delta^2 .
+\]
+There are $mh$ such normals. All supporting inequalities are therefore
+tight on the proposed ellipsoid, and it lies in $M$.
+
+Give each upper normal weight $\mu_g=p/(h\delta)$ and each triangle
+normal weight $\mu_g=1/(h\delta)$. Write $s_g=\norm{Ag}$. Then
+\[
+ \sum_g\mu_g gg^T=Q,\quad \sum_g\mu_g s_g g=0,\quad
+ \sum_g\mu_g s_g^2=m .
+\]
+For any competing $c'+A'\B\subseteq M$ with $A'$ symmetric positive
+definite, $\norm{A'g}\le s_g-g^T(c'-c)$. Consequently
+\[
+ \tr(A'A^{-1})=\sum_g\mu_g\inner{A'g}{Ag}
+ \le\sum_g\mu_g s_g\norm{A'g}\le m .
+\]
+Applying AM--GM to the eigenvalues of $A^{-1/2}A'A^{-1/2}$ proves
+$\det A'\le\det A$. Equality forces $A'=A$ and then all upper
+constraints have the same slack, so $c'=c$.
+\end{proof}
+
+\page{3. Why balanced cuts are farthest}
+For $x\in M$ let $T=\sum_{i<j}x_{ij}$, $S=\sum_{i<j}x_{ij}^2$,
+$V=T-S$, $d_i=\sum_j x_{ij}$ and $D=\sum_i d_i^2$.
+The quantity $V$ is nonnegative and vanishes exactly on binary vectors.
+The two estimates below meet at $T=f$ when $V=0$.
+
+\begin{lem}\label{lem:two}
+For every $x\in M$,
+\begin{equation}\label{eq:rows}
+ D\ge nS,\qquad D+2V\ge 2nT-nf .
+\end{equation}
+\end{lem}
+\begin{proof}
+Sum the triangle inequality over $k$, including the two trivial
+endpoint terms. This gives $nx_{ij}\le d_i+d_j$. Multiply by $x_{ij}$
+and sum over unordered pairs to obtain the first bound.
+
+For the second, round the entries of row $i$ independently to Bernoulli
+variables of means $x_{ij}$ and write $Y_i$ for their sum. Every integer
+$y$ satisfies $(y-\lfloor n/2\rfloor)(y-\lceil n/2\rceil)\ge0$. Hence
+\[
+ 0\le \mathbb E(Y_i^2-nY_i+f)
+ =d_i^2+\sum_j x_{ij}(1-x_{ij})-nd_i+f .
+\]
+Sum over $i$. Only the row marginals and the variance of $Y_i$ enter this proof.
+The rounded array need not satisfy the metric constraints.
+\end{proof}
+
+\begin{thm}\label{th:inflation}
+The least $r$ with $M\subseteq rJ(M)$ satisfies
+$r^2=mt+(2-t)f/\delta$. The contact points of $M$ with the
+boundary of $rJ(M)$ are precisely the balanced cuts.
+\end{thm}
+\begin{proof}
+Put $L=3n-4+p$ and $k=3n-4-p$. Since $Qc=\one/(1-\delta)$ and $Bx=(d_i)_i$, expanding the square gives
+\[
+ h\delta\big((x-c)^TQ(x-c)-mt\big)
+ =LS-D-2pT=kT-D-LV .
+\]
+Here $n<k<2n$ since $1<t<2$, and $L>n$. Applying the two
+bounds in~\eqref{eq:rows} in their respective ranges gives
+\[
+ kT-D-LV\le
+ \begin{cases}
+ (k-n)T-(L-n)V & T\le f,\\
+ nf-(2n-k)T-(L-2)V & T\ge f .
+ \end{cases}
+\]
+Both lines are bounded by $(k-n)f=h(2-t)f$. Equality requires
+$T=f$, $V=0$ and $D=nT$. In a binary metric, zero distance is an
+equivalence relation. If three classes occur, an edge joining two
+classes has $d_i+d_j>n$ because of a point in the third. This contradicts
+$D=nT$. Thus there are two classes, necessarily balanced. Conversely,
+every balanced cut has $T=S=f$ and $D=nf$, giving equality.
+\end{proof}
+\noindent
+As $n\to\infty$, the empirical spectrum in~\eqref{eq:root} concentrates at $3$.
+Consequently $t\to\sqrt3$ and
+$r/n\to\sqrt{(5+\sqrt3)/(4\sqrt3)}$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$n$ & 3 & 4 & 5 & 10 & 100\\
+\midrule
+$t$ & 1.56155 & 1.64575 & 1.67540 & 1.71175 & 1.73046\\
+$r$ & 2.47449 & 3.48604 & 4.45691 & 9.40451 & 98.12765\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\page{4. A sharp signed Max-Cut bound by contraction}
+For real weights on unordered pairs put $W=\sum_{i<j} w_{ij}$ and
+$q_w(s)=\sum_{i<j}w_{ij}s_is_j$. Then
+$\OPT(w)=\max_{x\in P}w^Tx=(W-\min_s q_w(s))/2$.
+All weight norms count each edge once.
+
+The authors of~\cite{DLP} treated the case of weights in $\{0,1,-1\}$
+and asked whether the bound persists for arbitrary real weights.
+
+\begin{thm}[Conjecture 3.9 of~\cite{DLP}]\label{th:cut}
+For every real $w$,
+\begin{equation}\label{eq:cut}
+ \min_s q_w(s)\le-\norm w_2/\sqrt3,\qquad
+ \OPT(w)\ge W/2+\norm w_2/(2\sqrt3).
+\end{equation}
+For $w\ne0$, equality holds exactly on a triangle with equal absolute
+weights and positive sign product, allowing isolated vertices.
+\end{thm}
+\begin{proof}
+Discard isolated vertices. Suppose $N\ge4$ remain. Choose $i$ minimizing
+$\sum_{j\ne i} w_{ij}^2$. We claim that for some $j\ne i$ and
+$\sigma\in\{-1,1\}$, setting $s_i=\sigma s_j$ yields
+\begin{equation}\label{eq:strict}
+ q_w=\sigma w_{ij}+q_{w'},\qquad
+ \frac{\norm{w'}_2}{\sqrt3}>
+ \left|\frac{\norm w_2}{\sqrt3}+\sigma w_{ij}\right|.
+\end{equation}
+Delete $i$ and add $\sigma w_{i\ell}$ to $w_{j\ell}$ for each
+$\ell\ne i,j$. Normalize by $\norm w_2/\sqrt3$ and denote the normalized
+weights by $a_{ij}$, forming a symmetric zero-diagonal matrix $A$.
+Put $v=(a_{ij})_{j\ne i}$ and $d=v^Tv$. Then $0<d\le6/N$.
+
+If the strict inequality fails for every choice, squaring gives
+\[
+ 3-a_{ij}^2+2\sigma(A^2)_{ij}\le3(1+\sigma a_{ij})^2,\qquad
+ |(A^2)_{ij}-3a_{ij}|\le2a_{ij}^2 .
+\]
+In particular $a_{ij}(A^2)_{ij}+2|a_{ij}|^3\ge3a_{ij}^2$.
+Delete row and column $i$ to obtain $A_{-i}$ and set
+$R=A_{-i}+2\diag(|v|)$. Summing and applying Frobenius Cauchy--Schwarz,
+\[
+ 3d\le v^TRv\le\norm{R}_F\norm{vv^T}_F
+ =\sqrt{2(3-d)+4d}\,d .
+\]
+Thus $d\ge3/2$. Only $N=4$, $d=3/2$ can remain. Equality forces
+$R=2vv^T$, since the norms are $3$ and $3/2$. On the diagonal this
+says $|v_j|=v_j^2$, making $d$ an integer, a contradiction.
+
+For at most three active vertices put $u=-\min q_w$. Under uniform signs,
+$u+q_w\ge0$ has mean $u$ and $|w_{ij}|=|\mathbb E[(u+q_w)s_i s_j]|\le u$.
+There are at most three edges. Nonzero equality needs a triangle with
+all magnitudes $u$. A negative product allows all three terms to be
+negative at once. A positive product reduces by sign flips to three
+positive weights, with minimum $-u$. Finally, induction using~\eqref{eq:strict}
+gives $\min q_w\le \sigma w_{ij}-\norm{w'}_2/\sqrt3<-\norm w_2/\sqrt3$
+on every larger support.
+\end{proof}
+\sub{Why the contraction is strict.}
+The strict inequality separates the extremizers from every support
+with four or more active vertices. It is also what lets us identify
+\emph{all} nearest facets below. The pair $ij$ used in a contraction
+may have zero weight.
+
+\page{5. The cut ellipsoids and signed objectives}
+\begin{thm}[Cut ellipsoids and Conjecture 3.3 of~\cite{DLP}]\label{th:balls}
+With $b=\one/2$ we have
+\[
+ J(P)=b+\frac{1}{2\sqrt3}\B,\qquad
+ L(P)=b+\frac{\sqrt m}{2}\B .
+\]
+The nearest facets to $b$ are exactly the triangle facets. The least
+factor expanding $J(P)$ to cover $P$ is $\sqrt{3m}$.
+\end{thm}
+\begin{proof}
+Both extremal ellipsoids are unique~\cite{GL,John}. The body is full
+dimensional since the constant and the pair characters $s_i s_j$
+are linearly independent. After centering at $b$, switching signs at
+vertices multiplies coordinate $ij$ by $\epsilon_i\epsilon_j$.
+These symmetries force the center of either ellipsoid to be zero and
+its shape matrix to be diagonal. Indeed any two distinct edges can
+be given opposite multipliers by flipping a vertex incident to
+just one of them. Vertex permutations make the diagonal
+constant. All cuts lie at distance $\sqrt m/2$ from $b$.
+
+For the inner ball, the minimum of $\OPT(w)-w^Tb$ over unit normals
+is $1/(2\sqrt3)$ by Theorem~\ref{th:cut}. This is the centered
+inradius by separation. The equality normals give
+$x_{ij}+x_{jk}+x_{ki}\le2$ and the three switched triangle inequalities.
+
+To see that the perimeter inequality defines a facet, restrict to sign
+vectors on which those three signs are not all equal. An affine
+relation on the corresponding cuts is a constant plus a pair polynomial.
+Varying outside signs first sets all outside-outside coefficients to
+zero. For each outside vertex the three cross coefficients vanish as
+well, since the three triangle sign vectors having exactly one minus
+span $\R^3$. The three remaining tight cut patterns are affinely
+independent in their plane. Only the perimeter relation survives.
+Switching proves the other cases.
+\end{proof}
+
+\sub{Which approximation?}
+Let $\ell(w)$ and $u(w)$ be the maxima of $w^Tx$ on $J(P)$ and $L(P)$.
+For $w\ne0$, set $z=W/\norm w_2$ and
+$y=(2\OPT(w)-W)/\norm w_2$. Then
+\[
+ \frac{2}{\norm w_2}(\ell,\OPT,u)
+ =\big(z+1/\sqrt3,\ z+y,\ z+\sqrt m\big),\qquad
+ 1/\sqrt3\le y\le\sqrt m .
+\]
+The upper endpoint occurs at the sign pattern of a centered cut
+($w_{ij}=-s_i s_j$), the lower at a positive triangle. Thus, measured
+above the random-cut mean $W/2$, the two ratios
+$(\ell-W/2)/(\OPT-W/2)$ and $(\OPT-W/2)/(u-W/2)$ both have sharp
+minimum $1/\sqrt{3m}$.
+
+\sub{Raw signed values.}
+Even with $\OPT>0$, no positive uniform ratio holds for
+$\max(0,\ell)/\OPT$ or $\OPT/u$. Give edge $12$ weight $-1$ and
+edge $13$ weight $\varepsilon>0$, all others zero. Then
+$\OPT=\varepsilon$, $\ell<0$ for small $\varepsilon$, and
+$u\to(\sqrt m-1)/2>0$.
+
+\page{6. Exact approximation ratios for nonnegative weights}
+\begin{thm}\label{th:ratio}
+Over all nonzero nonnegative $w$ on $n$ vertices,
+\begin{align}
+ \min \frac{\ell(w)}{\OPT(w)}
+ &=\frac12+\frac{1}{2\sqrt{3f}},\label{eq:inner}\\
+ \min \frac{\OPT(w)}{u(w)}
+ &=\min\left\{\frac{2}{1+\sqrt m},\frac{4}{3+\sqrt{3m}}\right\}.
+ \label{eq:outer}
+\end{align}
+The first value is attained by unit weights across a balanced cut.
+The two candidates in the second line come from one edge and a triangle.
+\end{thm}
+\begin{proof}
+Normalize $\norm w_2=1$. Then $W=z\ge1$.
+Every cut has at most $f$ edges, so $\OPT\le\sqrt f$ by Cauchy--Schwarz.
+Also $\OPT\le W$. Substitution gives~\eqref{eq:inner} with equality
+on the indicated complete bipartite graph.
+
+For the outer estimate we need the following extra inequality:
+\begin{equation}\label{eq:chord}
+ y\ge 1-(z-1)/\sqrt3\qquad(1\le z\le\sqrt3).
+\end{equation}
+Let $a\ge b'$ be the two largest weights and put $q=\OPT=(z+y)/2$.
+Conditioning a random cut to cross a heaviest edge keeps every other
+edge unbiased. Thus $a\le y$. Two distinct edges can be cut together,
+so $a+b'\le q$. Consequently
+\[
+ 1\le a^2+b'(z-a)\le a^2+\min(a,q-a)(z-a).
+\]
+For $a\le q/2$ the last expression is $az\le qz/2$. For
+$q/2\le a\le y$ it is convex in $a$, so its maximum is at an endpoint.
+It follows that
+\[
+ 1\le\max\{z(z+y)/4,\ y^2+(z-y)^2/2\}
+ \quad\text{if }y\ge q/2 .
+\]
+If $y<q/2$ only the first term is needed. Write $Y=1-(z-1)/\sqrt3$.
+At $y=Y$, the first term increases with $z$ to $1$, and the second
+is convex in $z$ with both endpoint values $1$. For $y<Y$ the first
+term is strictly smaller than $1$. When the second is needed,
+$y\ge q/2$ means $y\ge z/3$, so $y^2+(z-y)^2/2$ increases strictly
+from its minimum on this interval. This proves~\eqref{eq:chord}.
+
+Now $\OPT/u=(z+y)/(z+\sqrt m)$. On $[1,\sqrt3]$ replacing $y$ by
+$Y$ gives a linear-fractional function attaining its minimum at an
+endpoint. For $z\ge\sqrt3$, replacing $y$ by $1/\sqrt3$ gives an
+increasing function. The endpoint pairs $(1,1)$ and
+$(\sqrt3,1/\sqrt3)$ are realized by a single edge and a unit triangle,
+respectively. This proves~\eqref{eq:outer}.
+\end{proof}
+\noindent
+These are ratios of ellipsoid support values. The cut constructed in
+Section 7 can exceed the inner value, so~\eqref{eq:inner} need not be
+its worst-case performance. For example, when $n=100$ the inner
+ratio is approximately $0.50577$. The excess over $1/2$ decays
+as $1/(\sqrt3\,n)$.
+
+\page{7. Constructing a cut and reproducing the results}
+\sub{From a bound to a cut.}
+Given rational weights, clear denominators by one positive common
+multiple. Remove isolated vertices. With at most three active vertices
+evaluate all sign assignments. Otherwise choose a minimum-energy
+vertex as in Theorem~\ref{th:cut} and test all partners and both signs.
+If $S=\sum w_{ij}^2$ and $R=\sum (w'_{ij})^2$, the strict comparison
+in~\eqref{eq:strict} is equivalent to
+\[
+ R-S-3w_{ij}^2>2\sigma w_{ij}\sqrt{3S}.
+\]
+Test signs before squaring. Contract the first successful pair, recurse
+and recover $s_i=\sigma s_j$. Reinsert discarded vertices with arbitrary
+signs. This produces a cut of weight at least $\ell(w)$, including for
+signed input. Taking the better of this cut and the empty cut also
+guarantees a nonnegative value.
+The total absolute weight never increases. The common denominator has
+bit length bounded by the sum of input denominator bit lengths, and the
+number of contractions is at most $n$. Thus the procedure uses
+polynomial bit complexity.
+
+\sub{A five-vertex example.}
+Take unit weights between parts of sizes two and three and zero
+elsewhere. The optimum is $6$. The inner value is
+$3+1/\sqrt2$, attaining the worst ratio for $n=5$.
+As a point of $M$, this same cut has $T=S=6$ and $D=30$, making both
+bounds of Lemma~\ref{lem:two} equalities. In contrast the outer
+ratio at $n=5$ is worst on a triangle, with three unit weights and
+two isolated vertices.
+
+\sub{Verification scope.}
+The Lean 4 file \texttt{MetricBound.lean} proves the row inequalities
+and the global quadratic bound of Theorem~\ref{th:inflation} with
+its equality conditions on $T,S,D$, in all dimensions. It uses ordered sums and proves the row
+rounding inequality by induction. The ellipsoid certificate,
+the passage from these three equalities to balanced cuts and Sections 4--6 are mathematical proofs
+in this paper. The Python program checks finite examples independently
+and implements the contraction. Neither finite experiments nor the
+Lean file alone verify every theorem here.
+
+\sub{Provenance.}
+This preprint grew out of the signed contraction in the author's
+\href{https://github.com/NerimoZ/just-all-my-researches/blob/8e7e9c5/passive-dnf/adjacent-cut-inradius.md}{research note, commit \texttt{8e7e9c5}}.
+AI assistance was substantial in developing the arguments, drafting
+the text, and preparing the code. Independent review is welcome.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{DLP} M. Deza, M. Laurent and S. Poljak.
+\href{https://doi.org/10.1007/BF02350631}{The cut cone III: On the role of triangle facets}.
+\emph{Graphs and Combinatorics} \textbf{8} (1992), 125--142.
+Conjectures 3.3 and 3.9, pp.~133 and 135.
+\bibitem{GL} R. Gartsman and N. Linial.
+\href{https://doi.org/10.1007/s00454-024-00703-4}{On the L\"owner--John ellipsoids of the metric polytope}.
+\emph{Discrete \& Computational Geometry} \textbf{74} (2025), 271--285.
+Theorem 1.3 and Section 4.
+\bibitem{John} F. John. Extremum problems with inequalities as subsidiary conditions.
+In \emph{Studies and Essays Presented to R. Courant on his 60th Birthday},
+Interscience, 1948, 187--204.
+\end{thebibliography}
+\endgroup
+\end{document}

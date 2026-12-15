@@ -1,0 +1,39 @@
+Sharp Ellipsoid Bounds for Cuts and Bounded Metrics
+Local checks, 15 December 2026
+
+Python checks (without optimization flags)
+Python 3.12.10
+python verify.py
+Metric grid n=3, denominator=20: 4641 metrics, 3 maximizers
+Metric grid n=4, denominator=6: 17245 metrics, 3 maximizers
+Metric grid n=5, denominator=2: 1895 metrics, 10 maximizers
+Signed grid n=3, height=4: 729 arrays, 16 nonzero ties
+Signed grid n=4, height=2: 15625 arrays, 32 nonzero ties
+Signed grid n=5, height=1: 59049 arrays, 40 nonzero ties
+120 high-precision and 240 rational inputs, extremizers and input checks passed
+PASS
+NumPy 2.4.4 SciPy 1.17.1
+python audit.py
+n=3: Qhull returned 5 vertices, 3 tight
+n=3: 6 contact equations and balance OK, r=2.474490983
+n=4: Qhull returned 19 vertices, 3 tight
+n=4: 18 contact equations and balance OK, r=3.486044230
+n=5: Qhull returned 259 vertices, 10 tight
+n=5: 40 contact equations and balance OK, r=4.456912430
+n=6: 75 contact equations and balance OK, r=5.458098787
+n=7: 126 contact equations and balance OK, r=6.435594950
+n=9: 288 contact equations and balance OK, r=8.411234120
+n=12: 726 contact equations and balance OK, r=11.377069485
+n=16: 1800 contact equations and balance OK, r=15.321456272
+PASS
+
+Direct Lean invocation using locally cached Mathlib v4.19.0
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+lean -j2 MetricBound.lean
+'MetricBound.sharpBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricBound.equalityStats' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS
+
+Scope: the Lean statements cover the main quadratic comparison and equality statistics.
+The matrix certificate and signed-cut arguments are given in the text.
+The grid and floating-point checks are finite evidence only.

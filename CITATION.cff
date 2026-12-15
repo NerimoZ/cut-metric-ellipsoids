@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint, including the version checked."
+title: "Sharp Ellipsoid Bounds for Cuts and Bounded Metrics"
+type: software
+authors:
+  - name: "nayun (nerimoz)"
+    website: "https://github.com/NerimoZ"
+version: "0.1.0"
+keywords:
+  - convex geometry
+  - combinatorial optimization
+  - metric polytope
+  - cut polytope
+  - Max-Cut
+  - Lean
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "nayun (nerimoz)"
+  title: "Sharp Ellipsoid Bounds for Cuts and Bounded Metrics"
+  year: 2026
+  version: "0.1.0"
