@@ -1,4 +1,4 @@
-# Sharp Ellipsoid Bounds for Cuts and Bounded Metrics
+# A Proof of the Deza–Laurent–Poljak Conjectures on Cut Polytopes and Max-Cut
 
 **nayun (nerimoz)** · 15 December 2026 · preprint 0.1.0
 

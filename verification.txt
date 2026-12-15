@@ -1,4 +1,4 @@
-Sharp Ellipsoid Bounds for Cuts and Bounded Metrics
+A Proof of the Deza–Laurent–Poljak Conjectures on Cut Polytopes and Max-Cut
 Local checks, 15 December 2026
 
 Python checks (without optimization flags)
