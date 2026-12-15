@@ -2,7 +2,7 @@
 
 **nayun (nerimoz)** · 15 December 2026 · preprint 0.1.0
 
-[Read the seven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](MetricBound.lean) · [Verification log](verification.txt)
+[Zenodo · DOI 10.5281/zenodo.25226663](https://doi.org/10.5281/zenodo.25226663) · [Read the seven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](MetricBound.lean) · [Verification log](verification.txt)
 
 For a set of bounded distances, which point lies farthest from the center of the maximum-volume inscribed ellipsoid, in the ellipsoid's own norm? The proposed answer is a **balanced cut**. Split the points as evenly as possible, set distances within each part to zero and distances across the two parts to one. The proof covers every finite size $n\ge3$, including odd sizes.
 
