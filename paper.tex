@@ -7,7 +7,7 @@
 \definecolor{charcoal}{HTML}{151515}
 \definecolor{ink}{HTML}{202020}
 \definecolor{rust}{HTML}{963C29}
-\hypersetup{pdftitle={A Proof of the Deza–Laurent–Poljak Conjectures on Cut Polytopes and Max-Cut},pdfauthor={nayun (nerimoz)},pdfsubject={Combinatorial optimization and convex geometry}}
+\hypersetup{pdftitle={Exact Ellipsoid Bounds for Metric and Cut Polytopes: Resolving Questions of Gartsman and Linial},pdfauthor={nayun (nerimoz)},pdfsubject={Combinatorial optimization and convex geometry}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{charcoal}\textsc{Cuts and bounded metrics}}
 \fancyhead[R]{\small\color{charcoal}nayun (nerimoz)}
@@ -35,7 +35,7 @@
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \noindent{\small\sffamily\color{charcoal} DISCRETE GEOMETRY \enspace / \enspace OPTIMIZATION \hfill PREPRINT \quad 15 DECEMBER 2026}
 \par\vspace{2pt}\hrule\vspace{12pt}
-{\noindent\color{charcoal}\raggedright\fontsize{19}{23}\selectfont\bfseries A Proof of the Deza--Laurent--Poljak\\Conjectures on Cut Polytopes and Max-Cut\par}
+{\noindent\color{charcoal}\raggedright\fontsize{16.3}{20}\selectfont\bfseries Exact Ellipsoid Bounds for Metric and Cut Polytopes:\\Resolving Questions of Gartsman and Linial\par}
 \vspace{6pt}
 \noindent{\large nayun (nerimoz)}\hfill {\small\color{rust}\sffamily VERSION 0.1.0}\par\vspace{10pt}
 
@@ -44,11 +44,11 @@ We determine the largest distance from the center of the John ellipsoid of
 the bounded metric polytope, measured in the norm of that ellipsoid.
 For every $n\ge3$, the maximizers are precisely the balanced cuts.
 The proof combines the triangle inequalities with an integer rounding
-bound on the row sums. For the cut polytope, we prove the sharp signed
-Max-Cut inequality of Deza, Laurent and Poljak by a strict contraction.
-It identifies all closest facets and gives an algorithm attaining the
-bound. We determine the sharp approximation ratios for both extremal
-ellipsoids, distinguishing nonnegative objectives from signed ones.
+bound on the row sums. For the cut polytope, we determine the sharp
+ratios between the two extremal ellipsoid bounds and the Max-Cut
+optimum for nonnegative and signed weights. We revisit the signed
+Max-Cut inequality proved earlier by Erald Cala and give a constructive
+contraction algorithm that attains the guarantee.
 
 \sect{1. Two polytopes on the same edges}
 Write $E=\binom{[n]}2$, $m=|E|$, $f=\lfloor n^2/4\rfloor$ and let $\B$ be the
@@ -82,14 +82,13 @@ The least $r$ with $M\subseteq rJ(M)$ satisfies
 This determines the inflation factor asked for in~\cite[\S4]{GL},
 including the odd-$n$ case. The leading constant equals their lower bound.
 \item For $P$, both ellipsoids are balls about $b=\one/2$, of radii
-$1/(2\sqrt3)$ and $\sqrt m/2$, respectively. We prove Conjectures 3.9
-and 3.3 of~\cite{DLP}, including the equality cases, and address the
-ellipsoid and Max-Cut questions in~\cite[\S4]{GL}.
+$1/(2\sqrt3)$ and $\sqrt m/2$, respectively. Cala~\cite{Cala} previously
+proved Conjectures 3.3 and 3.9 of~\cite{DLP}. We revisit these results
+and derive sharp ratios for the Max-Cut questions in~\cite[\S4]{GL}.
 \end{itemize}
 \noindent
-The two proofs have different extremizers. The metric problem selects
-a balanced cut, whereas the sharp signed inequality is witnessed by
-three edges. Both enter the comparison of support values in Section 6.
+Balanced cuts and triangles give different extremizers. Both enter
+the comparison of support values in Section 6.
 
 \page{2. A one-parameter certificate for the metric ellipsoid}
 Let $e_{ij}$ be the coordinate unit vectors and $B$ the unsigned vertex-edge incidence matrix of the complete
@@ -225,8 +224,13 @@ $q_w(s)=\sum_{i<j}w_{ij}s_is_j$. Then
 $\OPT(w)=\max_{x\in P}w^Tx=(W-\min_s q_w(s))/2$.
 All weight norms count each edge once.
 
-The authors of~\cite{DLP} treated the case of weights in $\{0,1,-1\}$
-and asked whether the bound persists for arbitrary real weights.
+\sub{Relation to Cala's proof.}
+Cala~\cite{Cala} proved Conjectures 3.9 and 3.3 of~\cite{DLP},
+including the equality cases, the inradius and all closest facets.
+Both proofs identify two signs and apply Cauchy--Schwarz to a matrix
+formed from one row. Cala inducts on nonnegative quadratics. Here we
+select a strictly improving contraction, which gives the algorithm in
+Section 7. We include the overlapping arguments for completeness.
 
 \begin{thm}[Conjecture 3.9 of~\cite{DLP}]\label{th:cut}
 For every real $w$,
@@ -454,6 +458,9 @@ Conjectures 3.3 and 3.9, pp.~133 and 135.
 \href{https://doi.org/10.1007/s00454-024-00703-4}{On the L\"owner--John ellipsoids of the metric polytope}.
 \emph{Discrete \& Computational Geometry} \textbf{74} (2025), 271--285.
 Theorem 1.3 and Section 4.
+\bibitem{Cala} E. Cala.
+\href{https://doi.org/10.5281/zenodo.24856095}{The inradius of the cut polytope and its closest facets}.
+Zenodo, 5 December 2026. \href{https://doi.org/10.5281/zenodo.24856095}{doi:10.5281/zenodo.24856095}.
 \bibitem{John} F. John. Extremum problems with inequalities as subsidiary conditions.
 In \emph{Studies and Essays Presented to R. Courant on his 60th Birthday},
 Interscience, 1948, 187--204.

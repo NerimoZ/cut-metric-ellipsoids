@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint, including the version checked."
-title: "A Proof of the Deza–Laurent–Poljak Conjectures on Cut Polytopes and Max-Cut"
+title: "Exact Ellipsoid Bounds for Metric and Cut Polytopes: Resolving Questions of Gartsman and Linial"
 type: software
 repository-code: "https://github.com/NerimoZ/cut-metric-ellipsoids"
 license: MIT
@@ -21,6 +21,6 @@ preferred-citation:
   license: CC-BY-4.0
   authors:
     - name: "nayun (nerimoz)"
-  title: "A Proof of the Deza–Laurent–Poljak Conjectures on Cut Polytopes and Max-Cut"
+  title: "Exact Ellipsoid Bounds for Metric and Cut Polytopes: Resolving Questions of Gartsman and Linial"
   year: 2026
   version: "0.1.0"

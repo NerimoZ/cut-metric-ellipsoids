@@ -1,4 +1,4 @@
-# A Proof of the Deza–Laurent–Poljak Conjectures on Cut Polytopes and Max-Cut
+# Exact Ellipsoid Bounds for Metric and Cut Polytopes: Resolving Questions of Gartsman and Linial
 
 **nayun (nerimoz)** · 15 December 2026 · preprint 0.1.0
 
@@ -6,7 +6,13 @@
 
 For a set of bounded distances, which point lies farthest from the center of the maximum-volume inscribed ellipsoid, in the ellipsoid's own norm? The proposed answer is a **balanced cut**. Split the points as evenly as possible, set distances within each part to zero and distances across the two parts to one. The proof covers every finite size $n\ge3$, including odd sizes.
 
-The second part studies what optimizing over the two extremal ellipsoids tells us about Max-Cut. It gives a sharp bound for signed weights, a constructive algorithm, and exact worst-case ratios for the two support values.
+The second part compares the optima on the inscribed and enclosing ellipsoids of the cut polytope with the Max-Cut optimum. It gives exact worst-case ratios for these estimates and a constructive algorithm for rational weights.
+
+## Relation to Erald Cala’s earlier proof
+
+On 5 December 2026, Erald Cala published [*The inradius of the cut polytope and its closest facets*](https://doi.org/10.5281/zenodo.24856095). He proved both Deza–Laurent–Poljak conjectures discussed here (3.3 and 3.9), including the sharp signed Max-Cut bound, its equality cases, the inradius and the classification of the closest facets.
+
+The proofs on pages 4–5 overlap with Cala’s argument. Both identify two sign variables up to a sign and apply Cauchy–Schwarz to a matrix built from one row. Cala uses induction on nonnegative quadratic functions. Our formulation selects a strict contraction at each step, yielding the algorithm on page 7. The exact dilation for bounded metrics (pages 2–3) and the sharp support-value ratios (pages 5–6) address the questions of Gartsman and Linial.
 
 ## Results and sources
 

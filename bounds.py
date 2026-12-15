@@ -1,4 +1,4 @@
-"""Tools for the preprint Sharp Ellipsoid Bounds for Cuts and Bounded Metrics.
+"""Tools for Exact Ellipsoid Bounds for Metric and Cut Polytopes: Resolving Questions of Gartsman and Linial.
 Python 3.10+ standard library. Vertices are integers from 0 to n-1.
 """
 from fractions import Fraction
