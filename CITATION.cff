@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint, including the version checked."
 title: "Sharp Ellipsoid Bounds for Cuts and Bounded Metrics"
 type: software
+repository-code: "https://github.com/NerimoZ/cut-metric-ellipsoids"
+license: MIT
 authors:
   - name: "nayun (nerimoz)"
     website: "https://github.com/NerimoZ"
@@ -15,6 +17,7 @@ keywords:
   - Lean
 preferred-citation:
   type: unpublished
+  license: CC-BY-4.0
   authors:
     - name: "nayun (nerimoz)"
   title: "Sharp Ellipsoid Bounds for Cuts and Bounded Metrics"

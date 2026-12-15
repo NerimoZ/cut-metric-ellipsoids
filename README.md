@@ -86,3 +86,9 @@ Build the PDF with `tectonic paper.tex`. The paper has no external figure or bib
 ## Status
 
 This is a research preprint for independent review. The [original contraction note](https://github.com/NerimoZ/just-all-my-researches/blob/8e7e9c5/passive-dnf/adjacent-cut-inradius.md) is the source of the signed-weight argument. AI assistance was substantial in the initial draft, mathematics, formalization, implementation and exposition. No claim of independent peer review or established priority is made.
+
+## Licenses
+
+The [paper](paper.pdf), its [LaTeX source](paper.tex) and the original Markdown documentation are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Credit **nayun (nerimoz)**, link to the [license](https://creativecommons.org/licenses/by/4.0/) and indicate any changes.
+
+The original Lean and Python code is licensed under the [MIT License](LICENSE-MIT.txt). Include the copyright and permission notices in copies or substantial portions of the code.
