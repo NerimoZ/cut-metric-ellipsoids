@@ -85,4 +85,4 @@ Build the PDF with `tectonic paper.tex`. The paper has no external figure or bib
 
 ## Status
 
-This is a research preprint for independent review. The [original contraction note](https://github.com/NerimoZ/just-all-my-researches/blob/8e7e9c5/passive-dnf/adjacent-cut-inradius.md) is the source of the signed-weight argument. AI assistance was substantial in the mathematical development, writing and code. No claim of independent peer review or established priority is made.
+This is a research preprint for independent review. The [original contraction note](https://github.com/NerimoZ/just-all-my-researches/blob/8e7e9c5/passive-dnf/adjacent-cut-inradius.md) is the source of the signed-weight argument. AI assistance was substantial in the initial draft, mathematics, formalization, implementation and exposition. No claim of independent peer review or established priority is made.
